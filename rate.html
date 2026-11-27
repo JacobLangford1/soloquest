@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SoloQuest | Rate a Game</title>
+<style>
+:root{
+  --navy:#061b2a;--navy2:#0a2a3d;--panel:#103b53;--blue:#176484;
+  --blue2:#207b9f;--line:#286078;--white:#f2f8fb;--muted:#b9ced8;
+  --gold:#ffad42;--danger:#ff9b9b
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--navy);color:var(--white);font-family:Arial,Helvetica,sans-serif}
+.site-header{background:#082338;border-bottom:2px solid var(--line)}
+.topbar{min-height:76px;padding:10px 5%;display:grid;grid-template-columns:180px minmax(180px,1fr) auto;gap:24px;align-items:center}
+.brand{display:flex;align-items:center;gap:10px;color:var(--white);text-decoration:none;font-size:22px;font-weight:800;letter-spacing:2px}
+.brand-mark{width:48px;height:48px;background:var(--blue);color:#fff;display:grid;place-items:center;border:2px solid #8ab5c7;font-size:20px}
+.search{display:flex;max-width:560px;width:100%;justify-self:center}
+.search input{height:42px;flex:1;min-width:0;padding:0 14px;border:2px solid var(--line);background:#0d3045;color:var(--white);font-size:15px}
+.search input::placeholder{color:#b9ced8}
+.search button,.primary-btn{height:42px;border:2px solid #8ab5c7;background:var(--blue);color:#fff;padding:0 24px;font-size:16px;cursor:pointer;transition:.2s}
+.search button:hover,.primary-btn:hover{background:var(--blue2)}
+.header-action{color:#a9d9eb;font-weight:700;text-decoration:none}
+.nav{min-height:42px;background:#0d405a;display:flex;align-items:center;gap:8px;padding:0 5%;flex-wrap:wrap}
+.nav a{color:#fff;text-decoration:none;padding:12px 15px;font-size:14px}
+.nav a:hover,.nav a.active{background:#176484}
+main{max-width:1180px;margin:0 auto;padding:48px 28px 80px}
+.page-heading{text-align:center;margin:0 0 36px}
+.eyebrow{color:#83c5df;font-weight:700;text-transform:uppercase;letter-spacing:2px;font-size:12px}
+h1{font-size:clamp(28px,4vw,42px);margin:9px 0;color:#fff}
+.page-heading p{margin:0;color:var(--muted);font-size:16px}
+.rating-panel{background:var(--navy2);border:1px solid var(--line);box-shadow:0 10px 28px rgba(0,0,0,.22);padding:34px;border-radius:5px}
+.game-choice{display:grid;grid-template-columns:220px 1fr;gap:32px;align-items:stretch;max-width:850px;margin:0 auto 28px;transition:grid-template-columns .3s ease}
+.game-cover{
+  height:330px;
+  min-height:330px;
+  background:linear-gradient(145deg,#092b3a,#176484 55%,#0a3448);
+  display:flex;
+  align-items:end;
+  justify-content:center;
+  position:relative;
+  overflow:hidden;
+  border:2px solid #8ab5c7;
+  transition:width .3s ease, height .3s ease, min-height .3s ease, max-width .3s ease;
+}
+
+/* Dynamic cover styles for horizontal banners (like Rayman Origins & Watch Dogs) on desktop */
+.game-choice.horizontal-cover{
+  grid-template-columns:360px 1fr;
+}
+.game-choice.horizontal-cover .game-cover{
+  height:203px;
+  min-height:203px;
+}
+
+.game-cover img{
+  position:absolute;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  inset:0;
+  background:#061b2a;
+}
+.game-cover .cover-title{position:relative;z-index:1;width:100%;padding:12px 8px;background:linear-gradient(transparent,rgba(0,0,0,.9));color:white;text-align:center;font-weight:700;text-shadow:0 1px 3px #000}
+.game-cover.image-failed img{display:none}
+.game-cover.image-failed{background:linear-gradient(145deg,#092b3a,#176484 55%,#0a3448)}
+.game-info{background:var(--panel);color:#fff;padding:25px;display:flex;flex-direction:column;justify-content:center;min-height:220px;border:1px solid var(--line)}
+.game-info label{font-size:13px;text-transform:uppercase;letter-spacing:1.4px;color:#d6eaf2;font-weight:700;margin-bottom:10px}
+select{width:100%;padding:13px 14px;border:2px solid #8ab5c7;background:#082338;color:#fff;font-size:16px;border-radius:2px}
+select option{background:#082338;color:#fff}
+.game-info p{line-height:1.55;margin:16px 0 0;color:#e4f0f5;font-size:14px}
+.game-source{display:inline-block;margin-top:14px;color:#9bd9f0;font-size:13px;font-weight:700;text-decoration:none}
+.game-source:hover{text-decoration:underline}
+.average{max-width:850px;margin:0 auto 54px;padding:22px;background:var(--blue);color:#fff;text-align:center;font-size:20px;border:2px solid #8ab5c7}
+.average strong{font-size:27px;margin-left:8px}
+.average small{display:block;font-size:12px;color:#e0eef3;margin-top:5px}
+.rating-section{text-align:center;margin:0 auto 32px;max-width:850px}
+.rating-section h2{font-size:20px;margin:0 0 8px}
+.rating-section .hint{color:var(--muted);font-size:14px;margin:0 0 20px}
+.stars{display:flex;justify-content:center;gap:clamp(8px,3vw,28px);flex-wrap:wrap}
+.star-button{border:0;background:transparent;color:#607887;font-size:clamp(42px,7vw,66px);line-height:1;cursor:pointer;padding:4px;transition:transform .15s,color .15s}
+.star-button:hover{transform:scale(1.12)}
+.star-button.selected{color:var(--gold)}
+.rating-value{font-weight:700;color:#9bd9f0;margin-top:12px;min-height:20px}
+.reason{max-width:620px;margin:0 auto 26px}
+.reason label{display:block;font-weight:700;margin-bottom:10px}
+textarea{width:100%;min-height:135px;resize:vertical;padding:14px;border:2px solid var(--line);background:#082338;color:#fff;font:15px Arial,sans-serif;border-radius:2px}
+textarea::placeholder{color:#a9c0cb}
+textarea:focus,select:focus,input:focus{outline:3px solid #55a8c9;outline-offset:1px}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.secondary-btn{height:42px;padding:0 22px;border:2px solid #8ab5c7;background:#0a2a3d;color:#fff;font-size:15px;cursor:pointer}
+.secondary-btn:hover{background:#17465f}
+.status{text-align:center;min-height:24px;margin-top:16px;color:#9ee0b8;font-weight:700}
+.status.error{color:var(--danger)}
+footer{background:#041522;color:#dceaf0;padding:34px 5%;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line)}
+footer strong{color:#fff;letter-spacing:2px}
+footer a{color:#dceaf0;text-decoration:none;margin-left:18px;font-size:13px}
+@media(max-width:650px){
+ .topbar{grid-template-columns:1fr auto;gap:12px}
+ .brand{font-size:18px}
+ .brand-mark{width:40px;height:40px}
+ .search{grid-column:1/-1;grid-row:2;max-width:none}
+ .header-action{font-size:13px}
+ .nav{padding:0 8px;gap:0}
+ .nav a{padding:11px 9px;font-size:12px}
+ main{padding:32px 14px 55px}
+ .rating-panel{padding:20px 14px}
+ .game-choice{grid-template-columns:1fr !important;gap:14px}
+ 
+ /* Standard vertical mobile poster sizing */
+ .game-cover{
+  height:390px !important;
+  min-height:390px !important;
+  max-width:260px;
+  width:100%;
+  margin:auto;
+}
+
+ /* Perfectly responsive mobile scaling for horizontal posters (Rayman Origins & Watch Dogs) */
+ .game-choice.horizontal-cover .game-cover{
+  height:auto !important;
+  min-height:unset !important;
+  aspect-ratio: 616 / 353;
+  max-width:100% !important;
+  width:100%;
+  margin:auto;
+ }
+
+ .game-info{min-height:0;padding:20px}
+ .average{margin-bottom:40px;font-size:17px}
+ footer{display:block;text-align:center}
+ footer div+div{margin-top:16px}
+ footer a{margin:0 8px}
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="topbar">
+    <a class="brand" href="./index.html"><span class="brand-mark">SQ</span><span>SOLOQUEST</span></a>
+    <form class="search" id="searchForm">
+      <input id="searchInput" type="search" placeholder="Search games..." aria-label="Search games">
+      <button type="submit">Search</button>
+    </form>
+    <a class="header-action" href="./index.html">Back to games</a>
+  </div>
+  <!-- SHARED NAVIGATION -->
+<style>
+.sq-main-nav{display:flex;gap:18px;flex-wrap:wrap;align-items:center;padding:12px 32px;background:#101b26;border-bottom:1px solid #294254;font-size:12px;font-weight:bold;box-sizing:border-box}
+.sq-main-nav a{position:relative;z-index:2;display:inline-block;cursor:pointer;color:#9bb0bf;text-decoration:none;transition:color .15s ease}
+.sq-main-nav a:hover,.sq-main-nav a:focus{color:#63d8ee}
+@media(max-width:600px){.sq-main-nav{gap:12px;padding:12px 14px;font-size:11px}}
+</style>
+<nav class="sq-main-nav" aria-label="Main navigation">
+  <a href="./index.html">DISCOVER</a>
+  <a href="./games.html">GAMES</a>
+  <a href="./gta6.html">GTA VI</a>
+  <a href="./rate.html" aria-current="page">RATE A GAME</a>
+  <a href="./about.html">ABOUT / CONTACT</a>
+</nav>
+</header>
+
+<main id="rate">
+  <div class="page-heading">
+    <div class="eyebrow">Your player voice matters</div>
+    <h1>Rate a Game</h1>
+    <p>Choose a game, give it a star rating, and tell the community what you think.</p>
+  </div>
+
+  <section class="rating-panel" aria-label="Game rating form">
+    <div class="game-choice" id="gameChoiceContainer">
+      <div class="game-cover" id="gameCover">
+        <img id="coverImage" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1172380/library_600x900.jpg" alt="Selected game cover">
+        <div class="cover-title" id="coverTitle">Star Wars Jedi: Fallen Order</div>
+      </div>
+
+      <div class="game-info">
+        <label for="gameSelect">Choose which game you're rating</label>
+        <select id="gameSelect">
+          <option value="jedi">Star Wars Jedi: Fallen Order</option>
+          <option value="rdr2">Red Dead Redemption 2</option>
+          <option value="elden">Elden Ring</option>
+          <option value="batman">Batman: Arkham City</option>
+          <option value="spiderman">Marvel's Spider-Man Remastered</option>
+          <option value="lego">LEGO Marvel Super Heroes</option>
+          <option value="godofwar">God of War</option>
+          <option value="cyberpunk">Cyberpunk 2077</option>
+          <option value="shadows">Assassin's Creed Shadows</option>
+          <option value="ghost">Ghost of Tsushima</option>
+          <option value="wukong">Black Myth: Wukong</option>
+          <option value="wolverine">Marvel's Wolverine</option>
+          <option value="watchdogs">Watch Dogs</option>
+          <option value="farcry4">Far Cry 4</option>
+          <option value="justcause3">Just Cause 3</option>
+          <option value="battlefront2">Star Wars Battlefront II (Campaign)</option>
+          <option value="gtav">GTA V (Story Mode)</option>
+          <option value="rayman">Rayman Origins</option>
+          <option value="gtavi">GTA VI</option>
+        </select>
+
+        <p id="gameDescription">Explore a galaxy far, far away in this story-driven action adventure.</p>
+        <a id="gameSource" class="game-source" href="https://store.steampowered.com/app/1172380/STAR_WARS_Jedi_Fallen_Order/" target="_blank" rel="noopener noreferrer">View official game listing ↗</a>
+      </div>
+    </div>
+
+    <div class="average">
+      Average rating <strong id="averageValue">— / 5</strong>
+      <small id="ratingCount">No ratings saved for this game yet</small>
+    </div>
+
+    <section class="community-reviews" aria-live="polite" style="max-width:850px;margin:-28px auto 42px;background:#0a2a3d;border:1px solid var(--line);padding:20px;border-radius:4px">
+      <h2 style="margin:0 0 14px;font-size:19px">Community reviews</h2>
+      <div id="communityReviews" style="color:var(--muted);font-size:14px">Loading community ratings…</div>
+    </section>
+
+    <div class="rating-section">
+      <h2>Your rating</h2>
+      <p class="hint">Select a star rating from 1 to 5.</p>
+      <div class="stars" role="group" aria-label="Choose your rating">
+        <button class="star-button" type="button" data-rating="1" aria-label="1 star">★</button>
+        <button class="star-button" type="button" data-rating="2" aria-label="2 stars">★</button>
+        <button class="star-button" type="button" data-rating="3" aria-label="3 stars">★</button>
+        <button class="star-button" type="button" data-rating="4" aria-label="4 stars">★</button>
+        <button class="star-button" type="button" data-rating="5" aria-label="5 stars">★</button>
+      </div>
+      <div class="rating-value" id="ratingValue">Choose your stars</div>
+    </div>
+
+    <div class="reason">
+      <label for="reason">Why did you give it that rating?</label>
+      <textarea id="reason" placeholder="What did you enjoy? What could be better? Share your thoughts..."></textarea>
+    </div>
+
+    <div class="actions">
+      <button class="primary-btn" id="submitRating" type="button">Submit rating</button>
+      <button class="secondary-btn" id="resetForm" type="button">Clear</button>
+    </div>
+
+    <div class="status" id="status" aria-live="polite"></div>
+  </section>
+</main>
+
+<footer>
+  <div>
+    <strong>SOLOQUEST</strong>
+    <p>One player. Infinite worlds.</p>
+  </div>
+  <div>
+    <a href="./index.html">Home</a>
+    <a href="#rate">Rate a game</a>
+    <a href="index.html#games">All games</a>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const games = {
+ jedi:{
+  name:'Star Wars Jedi: Fallen Order',
+  image:'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1172380/library_600x900.jpg',
+  source:'https://store.steampowered.com/app/1172380/STAR_WARS_Jedi_Fallen_Order/',
+  description:'Explore a galaxy far, far away in this story-driven action adventure.'
+ },
+ rdr2:{
+  name:'Red Dead Redemption 2',
+  image:'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/library_600x900.jpg',
+  source:'https://store.steampowered.com/app/1174180/Red_Dead_Redemption_2/',
+  description:'Experience an epic western adventure in a huge open world.'
+ },
+ elden:{
+  name:'Elden Ring',
+  image:'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/library_600x900.jpg',
+  source:'https://store.steampowered.com/app/1245620/ELDEN_RING/',
+  description:'Explore the Lands Between in a vast fantasy action RPG.'
+ },
+ batman:{
+  name:'Batman: Arkham City',
+  image:'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/200260/library_600x900.jpg',
+  source:'https://store.steampowered.com/app/200260/Batman_Arkham_City/',
+  description:'Protect Gotham in this action-packed superhero adventure.'
+ },
+ spiderman:{
+  name:"Marvel's Spider-Man Remastered",
+  image:'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1817070/library_600x900.jpg',
+  source:'https://store.steampowered.com/app/1817070/Marvels_SpiderMan_Remastered/',
+  description:'Swing through New York and take on a range of famous villains.'
+ },
+ lego:{
+  name:'LEGO Marvel Super Heroes',
+  image:'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/249130/library_600x900.jpg',
+  source:'https://store.steampowered.com/app/249130/LEGO_Marvel_Super_Heroes/',
+  description:'Team up with Marvel heroes in a fun-filled LEGO adventure.'
+ },
+ godofwar:{
+  name:'God of War',
+  image:'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1593500/library_600x900.jpg',
+  source:'https://store.steampowered.com/app/1593500/God_of_War/',
+  description:'Join Kratos and Atreus on a personal journey through Norse mythology.'
+ },
+ cyberpunk:{
+  name:'Cyberpunk 2077',
+  image:'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/library_600x900.jpg',
+  source:'https://store.steampowered.com/app/1091500/Cyberpunk_2077/',
+  description:'Explore Night City in a futuristic open-world role-playing adventure.'
+ },
+ shadows:{
+  name:"Assassin's Creed Shadows",
+  image:'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3159330/library_600x900.jpg',
+  source:'https://store.steampowered.com/app/3159330/Assassins_Creed_Shadows/',
+  description:'Experience a stealth-action adventure set in feudal Japan.'
+ },
+ ghost:{
+  name:'Ghost of Tsushima',
+  image:'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2215430/library_600x900.jpg',
+  source:'https://store.steampowered.com/app/2215430/Ghost_of_Tsushima_DIRECTORS_CUT/',
+  description:'Become a samurai and explore a striking open world.'
+ },
+ wukong:{
+  name:'Black Myth: Wukong',
+  image:'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2358720/library_600x900.jpg',
+  source:'https://store.steampowered.com/app/2358720/Black_Myth_Wukong/',
+  description:'Take on a myth-inspired action adventure as the Destined One.'
+ },
+ wolverine:{
+  name:"Marvel's Wolverine",
+  image:'https://image.api.playstation.com/vulcan/ap/rnd/202605/2221/2e98d11ecc5fc86cf404d0f4b7b4a1ba5774a51bf3db0020.jpg',
+  source:'https://store.playstation.com/en-gb/product/UP9000-PPSA03671_00-MARVELSWOLVERINE/',
+  description:'Step into an original action-adventure starring Logan.'
+ },
+ watchdogs:{
+  name:'Watch Dogs',
+  image:'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/243470/capsule_616x353.jpg',
+  horizontal:true,
+  source:'https://store.steampowered.com/app/243470/Watch_Dogs/',
+  description:'Use technology and hacking to navigate an open-world action thriller.'
+ },
+ farcry4:{
+  name:'Far Cry 4',
+  image:'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/298110/library_600x900.jpg',
+  source:'https://store.steampowered.com/app/298110/Far_Cry_4/',
+  description:'Explore Kyrat in an open-world first-person action adventure.'
+ },
+ justcause3:{
+  name:'Just Cause 3',
+  image:'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/225540/library_600x900.jpg',
+  source:'https://store.steampowered.com/app/225540/Just_Cause_3/',
+  description:'Cause mayhem across a Mediterranean island in an open-world adventure.'
+ },
+ battlefront2:{
+  name:'Star Wars Battlefront II (Campaign)',
+  image:'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1237950/library_600x900.jpg',
+  source:'https://store.steampowered.com/app/1237950/STAR_WARS_Battlefront_II/',
+  description:'Play the single-player story campaign set in the Star Wars universe.'
+ },
+ gtav:{
+  name:'GTA V (Story Mode)',
+  image:'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/271590/library_600x900.jpg',
+  source:'https://store.steampowered.com/app/271590/Grand_Theft_Auto_V/',
+  description:'Follow three protagonists through the story of Los Santos.'
+ },
+ rayman:{
+  name:'Rayman Origins',
+  image:'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/207490/capsule_616x353.jpg',
+  horizontal:true,
+  source:'https://store.steampowered.com/app/207490/Rayman_Origins/',
+  description:'Jump, run and explore colourful worlds in this platforming adventure.'
+ },
+ gtavi:{
+  name:'GTA VI',
+  image:'https://img.youtube.com/vi/EiQEBYDox_k/maxresdefault.jpg',
+  source:'https://store.playstation.com/en-gb/product/EP1004-PPSA01547_00-GTAVISTANDARD001/',
+  description:'Explore the next Grand Theft Auto story in Vice City and beyond.'
+ }
+};
+
+// Add your Supabase project details here after creating the project.
+// Use the Project URL and the publishable/anon public key only.
+// NEVER put a service_role or secret key in website code.
+const SUPABASE_URL = 'PASTE_YOUR_SUPABASE_PROJECT_URL_HERE';
+const SUPABASE_ANON_KEY = 'PASTE_YOUR_SUPABASE_ANON_KEY_HERE';
+
+const select=document.getElementById('gameSelect');
+const cover=document.getElementById('coverImage');
+const coverBox=document.getElementById('gameCover');
+const gameChoiceContainer=document.getElementById('gameChoiceContainer');
+const coverTitle=document.getElementById('coverTitle');
+const description=document.getElementById('gameDescription');
+const stars=[...document.querySelectorAll('.star-button')];
+const reason=document.getElementById('reason');
+const status=document.getElementById('status');
+const averageValue=document.getElementById('averageValue');
+const ratingCount=document.getElementById('ratingCount');
+const communityReviews=document.getElementById('communityReviews');
+
+let chosenRating=0;
+let supabaseClient=null;
+let ratingsRequest=0;
+const supabaseConfigured =
+ SUPABASE_URL.startsWith('https://') &&
+ !SUPABASE_URL.includes('PASTE_') &&
+ SUPABASE_ANON_KEY.length>20 &&
+ !SUPABASE_ANON_KEY.includes('PASTE_');
+
+if(supabaseConfigured && window.supabase){
+ supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+}
+
+function showSetupMessage(){
+ averageValue.textContent='— / 5';
+ ratingCount.textContent='Connect Supabase to enable shared community ratings';
+ communityReviews.textContent='Community reviews will appear here once the online database is connected.';
+}
+
+function paintStars(){
+ stars.forEach(button=>{
+  const active=Number(button.dataset.rating)<=chosenRating;
+  button.classList.toggle('selected',active);
+  button.setAttribute('aria-pressed',String(Number(button.dataset.rating)===chosenRating));
+ });
+ document.getElementById('ratingValue').textContent=
+  chosenRating?chosenRating+' out of 5 stars':'Choose your stars';
+}
+
+function updateGame(){
+ const game=games[select.value];
+ coverBox.classList.remove('image-failed');
+ if(game.horizontal){gameChoiceContainer.classList.add('horizontal-cover');}
+ else{gameChoiceContainer.classList.remove('horizontal-cover');}
+ if(game.image){cover.src=game.image;cover.style.display='block';}
+ else{cover.removeAttribute('src');cover.style.display='none';coverBox.classList.add('image-failed');}
+ cover.alt=game.name+' cover art';
+ coverTitle.textContent=game.name;
+ description.textContent=game.description;
+ const sourceLink=document.getElementById('gameSource');
+ sourceLink.href=game.source||'#';
+ sourceLink.textContent=select.value==='wolverine'||select.value==='gtavi'
+  ?'View on PlayStation Store ↗':'View on Steam ↗';
+ chosenRating=0;
+ reason.value='';
+ paintStars();
+ status.textContent='';
+ status.classList.remove('error');
+ loadCommunityRatings();
+}
+
+async function loadCommunityRatings(){
+ const requestId=++ratingsRequest;
+ if(!supabaseClient){showSetupMessage();return;}
+ averageValue.textContent='…';
+ ratingCount.textContent='Loading shared ratings…';
+ communityReviews.textContent='Loading community reviews…';
+ const {data,error}=await supabaseClient
+  .from('soloquest_ratings')
+  .select('rating, review, created_at')
+  .eq('game_id',select.value)
+  .order('created_at',{ascending:false})
+  .limit(1000);
+ if(requestId!==ratingsRequest)return;
+ if(error){
+  averageValue.textContent='— / 5';
+  ratingCount.textContent='Could not load community ratings';
+  communityReviews.textContent='The online ratings could not be loaded. Check your Supabase setup and table permissions.';
+  console.error('Supabase ratings load error:',error);
+  return;
+ }
+ const entries=data||[];
+ if(!entries.length){
+  averageValue.textContent='— / 5';
+  ratingCount.textContent='No community ratings yet';
+  communityReviews.textContent='No reviews yet. Be the first to rate this game!';
+  return;
+ }
+ const average=entries.reduce((sum,item)=>sum+Number(item.rating),0)/entries.length;
+ averageValue.textContent=average.toFixed(1)+' / 5';
+ ratingCount.textContent=entries.length+' community rating'+(entries.length===1?'':'s')+' from all visitors';
+ communityReviews.replaceChildren();
+ entries.slice(0,8).forEach(item=>{
+  const card=document.createElement('article');
+  card.style.cssText='padding:12px 0;border-top:1px solid var(--line)';
+  const score=document.createElement('strong');
+  score.style.color='var(--gold)';
+  score.textContent='★'.repeat(Number(item.rating))+'☆'.repeat(5-Number(item.rating))+'  '+item.rating+'/5';
+  card.appendChild(score);
+  if(item.review){
+   const review=document.createElement('p');
+   review.style.cssText='margin:7px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--white);line-height:1.5';
+   review.textContent=item.review;
+   card.appendChild(review);
+  }else{
+   const noText=document.createElement('p');
+   noText.style.cssText='margin:7px 0 0;color:var(--muted);font-size:13px';
+   noText.textContent='No written review.';
+   card.appendChild(noText);
+  }
+  const date=document.createElement('small');
+  date.style.cssText='display:block;margin-top:7px;color:var(--muted)';
+  date.textContent=new Date(item.created_at).toLocaleDateString();
+  card.appendChild(date);
+  communityReviews.appendChild(card);
+ });
+}
+
+cover.addEventListener('error',()=>coverBox.classList.add('image-failed'));
+cover.addEventListener('load',()=>coverBox.classList.remove('image-failed'));
+select.addEventListener('change',updateGame);
+stars.forEach(button=>button.addEventListener('click',()=>{
+ chosenRating=Number(button.dataset.rating);
+ paintStars();
+ status.textContent='';
+ status.classList.remove('error');
+}));
+
+document.getElementById('submitRating').addEventListener('click',async()=>{
+ if(!chosenRating){
+  status.classList.add('error');
+  status.textContent='Please choose a star rating first.';
+  return;
+ }
+ if(!supabaseClient){
+  status.classList.add('error');
+  status.textContent='Online ratings are still in development and will be made soon, sorry for the wait.';
+  return;
+ }
+ const submitButton=document.getElementById('submitRating');
+ submitButton.disabled=true;
+ submitButton.textContent='Submitting…';
+ status.classList.remove('error');
+ status.textContent='Sending your rating to the community…';
+ const {error}=await supabaseClient.from('soloquest_ratings').insert({
+  game_id:select.value,
+  rating:chosenRating,
+  review:reason.value.trim()
+ });
+ submitButton.disabled=false;
+ submitButton.textContent='Submit rating';
+ if(error){
+  console.error('Supabase rating submit error:',error);
+  status.classList.add('error');
+  status.textContent='Your rating could not be saved online. Please try again.';
+  return;
+ }
+ status.classList.remove('error');
+ status.textContent='Your rating has been shared with the SoloQuest community. Thank you!';
+ chosenRating=0;
+ reason.value='';
+ paintStars();
+ await loadCommunityRatings();
+});
+
+document.getElementById('resetForm').addEventListener('click',()=>{
+ chosenRating=0;
+ reason.value='';
+ paintStars();
+ status.textContent='';
+ status.classList.remove('error');
+});
+
+updateGame();
+</script>
+</body>
+</html>

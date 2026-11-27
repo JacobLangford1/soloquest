@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SoloQuest — Single-Player Games</title>
+
+<style>
+:root {
+  --bg: #0b1118;
+  --panel: #121d29;
+  --blue: #176481;
+  --cyan: #63d8ee;
+  --text: #edf6fb;
+  --muted: #9bb0bf;
+  --line: #294254;
+}
+html { font-size: 100%; }
+body { font-size: 1rem; }
+h1 { font-size: 2rem; }
+p { font-size: 1rem; }
+button { cursor: pointer; }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 20px;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+button, input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+}
+
+/* HEADER */
+
+header {
+  min-height: 72px;
+  padding: 10px 22px;
+  display: grid;
+  grid-template-columns: 190px minmax(180px, 1fr) 125px;
+  gap: 24px;
+  align-items: center;
+  background: #0e1822;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+  font-size: 21px;
+  font-weight: 900;
+  text-decoration: none;
+  letter-spacing: -.7px;
+}
+
+.mark {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  background: var(--blue);
+  border: 1px solid var(--cyan);
+  font-size: 21px;
+}
+
+.search {
+  display: flex;
+  justify-self: center;
+  width: min(520px, 100%);
+  height: 40px;
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  padding: 0 13px;
+  background: #162533;
+  color: white;
+  border: 1px solid var(--line);
+  outline-color: var(--cyan);
+}
+
+.search input::placeholder {
+  color: #9aafbd;
+}
+
+.search button,
+.action {
+  padding: 0 16px;
+  background: var(--blue);
+  border: 1px solid var(--cyan);
+  color: white;
+  font-weight: bold;
+}
+
+.search button:hover,
+.action:hover,
+.primary:hover {
+  background: #217d9d;
+}
+
+.action {
+  height: 40px;
+}
+
+/* NAVIGATION */
+
+nav {
+  display: flex;
+  gap: 26px;
+  align-items: center;
+  min-height: 42px;
+  padding: 0 24px;
+  background: #101b26;
+  border-bottom: 1px solid var(--line);
+}
+
+nav a {
+  font-size: 12px;
+  font-weight: bold;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+nav a:hover {
+  color: var(--cyan);
+}
+
+/* MAIN LAYOUT */
+
+main {
+  max-width: 1500px;
+  margin: auto;
+  padding: 28px 24px 64px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(280px, .9fr) minmax(0, 2fr);
+  gap: clamp(28px, 4.5vw, 62px);
+  align-items: start;
+}
+
+.feature,
+.catalog {
+  min-width: 0;
+}
+
+/* FEATURED SECTION */
+
+.hero-art {
+  min-height: 330px;
+  aspect-ratio: 1 / 1;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: end;
+  padding: 22px;
+  border: 1px solid #3a647b;
+  background:
+    radial-gradient(ellipse at 70% 26%, #63d8eea6, transparent 22%),
+    radial-gradient(ellipse at 34% 63%, #4084b4b3, transparent 28%),
+    linear-gradient(145deg, #213f62, #111d36 48%, #071018);
+}
+
+.hero-art::before {
+  content: "";
+  position: absolute;
+  width: 70%;
+  height: 85%;
+  right: 10%;
+  top: 5%;
+  border: 1px solid #97e5ff99;
+  transform: rotate(32deg);
+  box-shadow:
+    0 0 35px #41bee833,
+    inset 0 0 35px #41bee81f;
+}
+
+.hero-art::after {
+  content: "SQ";
+  position: absolute;
+  right: 10%;
+  top: 13%;
+  color: #dcf9ffe6;
+  font-size: clamp(70px, 9vw, 125px);
+  font-weight: 900;
+  letter-spacing: -.1em;
+  text-shadow: 0 0 24px #63d8ee66;
+}
+
+.art-caption {
+  z-index: 1;
+  font-size: 10px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: #c9f5ff;
+}
+
+.feature-copy {
+  margin-top: 14px;
+  padding: 22px;
+  background: var(--blue);
+  border: 1px solid #347b96;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: #a6efff;
+  text-transform: uppercase;
+  letter-spacing: .15em;
+  font-size: 10px;
+  font-weight: 900;
+}
+
+h1 {
+  margin: 0 0 12px;
+  font-size: clamp(25px, 2.4vw, 34px);
+  line-height: 1.1;
+}
+
+.feature-copy p {
+  color: #e1f4fa;
+  line-height: 1.55;
+  font-size: 14px;
+  margin: 0 0 18px;
+}
+
+.primary {
+  padding: 11px 15px;
+  border: 1px solid #9ceeff;
+  background: #0b3547;
+  color: white;
+  font-weight: bold;
+}
+
+/* GAME CATALOGUE */
+
+.section-head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 23px;
+}
+
+.section-head h2 {
+  margin: 0;
+  font-size: clamp(23px, 2.2vw, 31px);
+  letter-spacing: -.04em;
+}
+
+.section-head p {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.count {
+  color: var(--cyan);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 30px 24px;
+}
+
+.game {
+  min-width: 0;
+}
+
+/* Highlight the game selected by Surprise Me */
+.game.surprise-selected {
+  outline: 3px solid #62e7ff;
+  outline-offset: 5px;
+  box-shadow: 0 0 22px rgba(98, 231, 255, .38);
+  border-radius: 3px;
+}
+
+.tag {
+  min-height: 25px;
+  display: flex;
+  align-items: center;
+  padding: 5px 9px;
+  margin-bottom: 12px;
+  background: var(--blue);
+  border: 1px solid #3c829b;
+  color: #e4faff;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+
+/* GAME COVER IMAGES */
+
+.art {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 2 / 3;
+  padding: 0;
+  display: flex;
+  align-items: end;
+  border: 1px solid #42677d;
+  background: linear-gradient(155deg, var(--glow), #0b1320 82%);
+  isolation: isolate;
+}
+
+.art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.art::after {
+  content: "";
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(transparent, #071018e8);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.art.image-unavailable {
+  background: linear-gradient(155deg, var(--glow), #0b1320 82%);
+}
+
+.art span {
+  position: relative;
+  z-index: 2;
+  color: white;
+  font-size: 10px;
+  letter-spacing: .12em;
+  font-weight: 900;
+  text-transform: uppercase;
+  text-shadow: 0 2px 8px #000;
+  padding: 10px;
+}
+
+/* GAME TITLES AND DESCRIPTIONS */
+
+.info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.info h3 {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.expand {
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+  border: 1px solid #3c829b;
+  background: var(--blue);
+  color: white;
+  font-size: 18px;
+}
+
+.expand:hover {
+  background: #217d9d;
+}
+
+.desc {
+  display: none;
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.game.open .desc {
+  display: block;
+}
+
+.game[hidden] {
+  display: none !important;
+}
+
+.empty {
+  display: none;
+  grid-column: 1 / -1;
+  padding: 24px;
+  color: var(--muted);
+  border: 1px dashed var(--line);
+  background: var(--panel);
+}
+
+.empty.show {
+  display: block;
+}
+
+/* PLAYER TIPS */
+
+h2.subhead {
+  margin: 42px 0 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+  font-size: 18px;
+}
+
+.tips {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.tip {
+  padding: 17px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.tip strong {
+  display: block;
+  color: var(--cyan);
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+
+.tip p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* UPGRADED FOOTER */
+
+footer {
+  background: #0e1822;
+  border-top: 1px solid var(--line);
+}
+
+.footer-main {
+  max-width: 1500px;
+  margin: auto;
+  padding: 38px 24px 30px;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 42px;
+}
+
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  color: var(--text);
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: -.5px;
+  text-decoration: none;
+}
+
+.footer-description {
+  max-width: 360px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.footer-heading {
+  margin: 5px 0 15px;
+  color: var(--cyan);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: .14em;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 11px;
+}
+
+.footer-links a {
+  color: var(--muted);
+  font-size: 13px;
+  text-decoration: none;
+  transition: color .2s ease;
+}
+
+.footer-links a:hover {
+  color: var(--cyan);
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 18px 24px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.back-to-top {
+  color: var(--cyan);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.back-to-top:hover {
+  color: white;
+}
+
+/* ACCESSIBILITY */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1000px) {
+  header {
+    grid-template-columns: 170px minmax(140px, 1fr) 105px;
+    gap: 14px;
+  }
+
+  .layout {
+    grid-template-columns: minmax(230px, .8fr) minmax(0, 1.5fr);
+    gap: 25px;
+  }
+
+  .grid {
+    gap: 24px 15px;
+  }
+
+  .footer-main {
+    gap: 25px;
+  }
+}
+
+@media (max-width: 700px) {
+  header {
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .search {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+  }
+
+  nav {
+    gap: 18px;
+    overflow-x: auto;
+    padding: 0 14px;
+  }
+
+  nav a {
+    white-space: nowrap;
+  }
+
+  main {
+    padding: 20px 14px 45px;
+  }
+
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-art {
+    min-height: 260px;
+    aspect-ratio: 1.5 / 1;
+  }
+
+  .feature-copy {
+    padding: 18px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tips {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-main {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px 22px;
+    padding: 30px 18px;
+  }
+
+  .footer-about {
+    grid-column: 1 / -1;
+  }
+
+  .footer-bottom {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 420px) {
+  .brand {
+    font-size: 17px;
+  }
+
+  .mark {
+    width: 36px;
+    height: 36px;
+  }
+
+  .action {
+    padding: 0 10px;
+  }
+
+  .grid {
+    gap: 23px 12px;
+  }
+
+  .section-head {
+    align-items: start;
+  }
+
+  .count {
+    display: none;
+  }
+
+  .footer-main {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-about {
+    grid-column: auto;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="text-controls" aria-label="Text size controls">
+  <button type="button" id="text-smaller"
+          aria-label="Decrease text size">A−</button>
+  <button type="button" id="text-larger"
+          aria-label="Increase text size">A+</button>
+
+</div>
+
+
+<!-- HEADER -->
+<header id="top">
+  <a class="brand" href="#top" aria-label="SoloQuest home">
+    <span class="mark">S</span>
+    <span>SOLOQUEST</span>
+  </a>
+
+  <form class="search" id="searchForm">
+    <input
+      id="searchInput"
+      type="search"
+      placeholder="Search games, genres, or worlds..."
+      aria-label="Search games"
+    >
+    <button type="submit">Search</button>
+  </form>
+
+  <button class="action" id="randomButton" type="button">
+    Surprise me ↗
+  </button>
+</header>
+
+<!-- SHARED NAVIGATION -->
+<style>
+.sq-main-nav{display:flex;gap:18px;flex-wrap:wrap;align-items:center;padding:12px 32px;background:#101b26;border-bottom:1px solid #294254;font-size:12px;font-weight:bold;box-sizing:border-box}
+.sq-main-nav a{position:relative;z-index:2;display:inline-block;cursor:pointer;color:#9bb0bf;text-decoration:none;transition:color .15s ease}
+.sq-main-nav a:hover,.sq-main-nav a:focus{color:#63d8ee}
+@media(max-width:600px){.sq-main-nav{gap:12px;padding:12px 14px;font-size:11px}}
+</style>
+<nav class="sq-main-nav" aria-label="Main navigation">
+  <a href="./index.html" aria-current="page">DISCOVER</a>
+  <a href="./games.html">GAMES</a>
+  <a href="./gta6.html">GTA VI</a>
+  <a href="./rate.html">RATE A GAME</a>
+  <a href="./about.html">ABOUT / CONTACT</a>
+</nav>
+
+<main>
+  <div class="layout">
+
+    <!-- FEATURED PANEL -->
+    <aside class="feature">
+      <div
+        class="hero-art"
+        role="img"
+        aria-label="Atmospheric science fiction inspired artwork"
+      >
+        <span class="art-caption">Your next world awaits</span>
+      </div>
+
+      <section class="feature-copy">
+        <p class="eyebrow">Player's pick · Solo adventures</p>
+
+        <h1>One player.<br>Infinite worlds.</h1>
+
+        <p>
+          Find your next single-player adventure, from sprawling
+          RPGs to unforgettable story-driven games.
+        </p>
+
+        <button class="primary" id="exploreButton" type="button">
+          Explore the games ↓
+        </button>
+      </section>
+    </aside>
+
+    <!-- SIX GAME BOXES -->
+    <section class="catalog" id="games">
+      <div class="section-head">
+        <div>
+          <h2>Find your next adventure</h2>
+          <p>Big worlds, great stories, and no lobby required.</p>
+        </div>
+        <span class="count" id="count">6 games</span>
+      </div>
+
+      <div class="grid" id="grid">
+
+        <!-- GAME 1 -->
+        <article
+          class="game"
+          id="rpg"
+          data-search="star wars jedi fallen order cal kestis lightsaber force action adventure galaxy empire"
+        >
+          <div class="tag">Action · Adventure</div>
+
+          <div class="art" style="--glow:#b96b3d">
+            <img
+              src="https://cdn.cloudflare.steamstatic.com/steam/apps/1172380/library_600x900.jpg"
+              alt="Star Wars Jedi: Fallen Order front cover"
+              loading="lazy"
+            >
+            <span>Trust the Force</span>
+          </div>
+
+          <div class="info">
+            <h3>Star Wars Jedi: Fallen Order</h3>
+            <button
+              class="expand"
+              type="button"
+              aria-expanded="false"
+              aria-label="Show Star Wars Jedi: Fallen Order details"
+            >+</button>
+          </div>
+
+          <p class="desc">
+            Play as Cal Kestis, master lightsaber combat and Force
+            abilities, and explore a galaxy-spanning adventure while
+            evading the Empire.
+          </p>
+        </article>
+
+        <!-- GAME 2 -->
+        <article
+          class="game"
+          data-search="elden ring soulslike action rpg fantasy exploration difficult boss"
+        >
+          <div class="tag">Action RPG</div>
+
+          <div class="art" style="--glow:#b18c45">
+            <img
+              src="https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/library_600x900.jpg"
+              alt="Elden Ring front cover"
+              loading="lazy"
+            >
+            <span>Golden lands</span>
+          </div>
+
+          <div class="info">
+            <h3>Elden Ring</h3>
+            <button
+              class="expand"
+              type="button"
+              aria-expanded="false"
+              aria-label="Show Elden Ring details"
+            >+</button>
+          </div>
+
+          <p class="desc">
+            Explore a mysterious fantasy realm, uncover hidden paths,
+            discover powerful weapons, and overcome challenging bosses.
+          </p>
+        </article>
+
+        <!-- GAME 3 -->
+        <article
+          class="game"
+          id="story"
+          data-search="red dead redemption 2 western story open world adventure cowboy"
+        >
+          <div class="tag">Story · Adventure</div>
+
+          <div class="art" style="--glow:#9c5a39">
+            <img
+              src="https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/library_600x900.jpg"
+              alt="Red Dead Redemption 2 front cover"
+              loading="lazy"
+            >
+            <span>Wild frontier</span>
+          </div>
+
+          <div class="info">
+            <h3>Red Dead Redemption 2</h3>
+            <button
+              class="expand"
+              type="button"
+              aria-expanded="false"
+              aria-label="Show Red Dead Redemption 2 details"
+            >+</button>
+          </div>
+
+          <p class="desc">
+            Experience a cinematic western about outlaw Arthur Morgan
+            and his gang, with a breathtaking open world, memorable
+            characters, and a deeply emotional story.
+          </p>
+        </article>
+
+        <!-- GAME 4 -->
+        <article
+          class="game"
+          data-search="batman arkham city superhero action stealth combat gotham detective"
+        >
+          <div class="tag">Action · Stealth</div>
+
+          <div class="art" style="--glow:#596b82">
+            <img
+              src="https://cdn.cloudflare.steamstatic.com/steam/apps/200260/library_600x900.jpg"
+              alt="Batman: Arkham City front cover"
+              loading="lazy"
+            >
+            <span>Gotham guardian</span>
+          </div>
+
+          <div class="info">
+            <h3>Batman: Arkham City</h3>
+            <button
+              class="expand"
+              type="button"
+              aria-expanded="false"
+              aria-label="Show Batman: Arkham City details"
+            >+</button>
+          </div>
+
+          <p class="desc">
+            Patrol Gotham's sprawling prison district, using detective
+            skills, stealth, gadgets, and fluid combat to take on
+            iconic villains.
+          </p>
+        </article>
+
+        <!-- GAME 5 -->
+        <article
+          class="game"
+          id="action"
+          data-search="marvel spider man remastered spider-man spiderman superhero action adventure new york web swinging"
+        >
+          <div class="tag">Action · Superhero</div>
+
+          <div class="art" style="--glow:#d7434b">
+            <img
+              src="https://cdn.cloudflare.steamstatic.com/steam/apps/1817070/library_600x900.jpg"
+              alt="Marvel's Spider-Man Remastered front cover"
+              loading="lazy"
+            >
+            <span>Friendly neighbourhood hero</span>
+          </div>
+
+          <div class="info">
+            <h3>Marvel's Spider-Man Remastered</h3>
+            <button
+              class="expand"
+              type="button"
+              aria-expanded="false"
+              aria-label="Show Spider-Man Remastered details"
+            >+</button>
+          </div>
+
+          <p class="desc">
+            Swing across New York City, master acrobatic combat, and
+            protect the city as Peter Parker faces dangerous enemies
+            and personal challenges.
+          </p>
+        </article>
+
+        <!-- GAME 6 -->
+        <article
+          class="game"
+          data-search="lego marvel superheroes superhero action adventure marvel avengers iron man hulk spider-man minifigures building puzzles"
+        >
+          <div class="tag">Superhero · Adventure</div>
+
+          <div class="art" style="--glow:#d84a35">
+            <img
+              src="https://cdn.cloudflare.steamstatic.com/steam/apps/249130/library_600x900.jpg"
+              alt="LEGO Marvel Super Heroes front cover"
+              loading="lazy"
+            >
+            <span>Marvel heroes assemble</span>
+          </div>
+
+          <div class="info">
+            <h3>LEGO Marvel Super Heroes</h3>
+            <button
+              class="expand"
+              type="button"
+              aria-expanded="false"
+              aria-label="Show LEGO Marvel Super Heroes details"
+            >+</button>
+          </div>
+
+          <p class="desc">
+            Team up with Marvel heroes in a playful LEGO adventure.
+            Smash through brick-built environments, solve puzzles,
+            unlock characters, and battle supervillains.
+          </p>
+        </article>
+
+        <div class="empty" id="empty">
+          No games found. Try "RPG", "story", "action", or a game title.
+        </div>
+
+      </div>
+    </section>
+  </div>
+
+  <!-- PLAYER TIPS -->
+  <section id="tips">
+    <h2 class="subhead">Choose your kind of solo session</h2>
+
+    <div class="tips">
+      <div class="tip">
+        <strong>🌌 Get lost in a world</strong>
+        <p>
+          Pick an open-world adventure when you want to explore
+          at your own pace and discover hidden places.
+        </p>
+      </div>
+
+      <div class="tip">
+        <strong>📖 Live a great story</strong>
+        <p>
+          Story-driven games are ideal when memorable characters,
+          emotional moments, and choices matter most.
+        </p>
+      </div>
+
+      <div class="tip">
+        <strong>⚔️ Master a challenge</strong>
+        <p>
+          Try action RPGs for demanding combat, boss fights,
+          and the satisfaction of improving your skills.
+        </p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- UPGRADED WEBSITE FOOTER -->
+<footer id="footer">
+
+  <div class="footer-main">
+
+    <div class="footer-about">
+      <a class="footer-brand" href="#top">
+        <span class="mark">S</span>
+        <span>SOLOQUEST</span>
+      </a>
+
+      <p class="footer-description">
+        Your next great adventure starts here. Discover unforgettable
+        stories, explore new worlds, and find your next favourite
+        single-player game. Whether you love epic RPGs, superhero
+        adventures, or cinematic stories, there's a world waiting
+        for you.
+      </p>
+    </div>
+
+    <div>
+      <h2 class="footer-heading">EXPLORE</h2>
+
+      <div class="footer-links">
+        <a href="#top">Home</a>
+        <a href="#games">All games</a>
+        <a href="#rpg">RPG &amp; Fantasy</a>
+        <a href="#action">Action adventures</a>
+        <a href="#story">Story-driven games</a>
+      </div>
+    </div>
+
+    <div>
+      <h2 class="footer-heading">PLAYER CORNER</h2>
+
+      <div class="footer-links">
+        <a href="#tips">Player tips</a>
+        <a href="#games">Find a game</a>
+        <a href="#randomButton" id="footerRandom">Surprise me</a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 SoloQuest. Made for the solo player.</span>
+    <a class="back-to-top" href="#top">Back to top ↑</a>
+  </div>
+
+</footer>
+
+<script>
+(() => {
+  const form = document.getElementById("searchForm");
+  const input = document.getElementById("searchInput");
+  const cards = Array.from(document.querySelectorAll(".game"));
+  const empty = document.getElementById("empty");
+  const count = document.getElementById("count");
+
+  // SEARCH THE GAME CATALOGUE
+  function filterGames() {
+    const query = input.value.trim().toLowerCase();
+    let visibleCount = 0;
+
+    cards.forEach(card => {
+      const searchableText = (
+        card.dataset.search + " " + card.innerText
+      ).toLowerCase();
+
+      const matches = searchableText.includes(query);
+
+      card.hidden = !matches;
+
+      if (matches) {
+        visibleCount++;
+      }
+    });
+
+    empty.classList.toggle("show", visibleCount === 0);
+
+    count.textContent =
+      visibleCount + (visibleCount === 1 ? " game" : " games");
+  }
+
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    filterGames();
+  });
+
+  input.addEventListener("input", filterGames);
+
+  // EXPAND AND COLLAPSE GAME DESCRIPTIONS
+  document.querySelectorAll(".expand").forEach(button => {
+    button.addEventListener("click", () => {
+      const card = button.closest(".game");
+      const isOpen = card.classList.toggle("open");
+
+      button.textContent = isOpen ? "−" : "+";
+      button.setAttribute("aria-expanded", String(isOpen));
+
+      button.setAttribute(
+        "aria-label",
+        (isOpen ? "Hide " : "Show ") +
+        card.querySelector("h3").textContent +
+        " details"
+      );
+    });
+  });
+
+  // HANDLE UNAVAILABLE COVER IMAGES
+  document.querySelectorAll(".art img").forEach(img => {
+    img.addEventListener("error", () => {
+      img.style.display = "none";
+
+      const art = img.closest(".art");
+      art.classList.add("image-unavailable");
+      art.setAttribute(
+        "aria-label",
+        img.alt + " (cover image could not load)"
+      );
+    });
+
+    // Also handle images that failed before this script ran.
+    if (img.complete && img.naturalWidth === 0) {
+      img.dispatchEvent(new Event("error"));
+    }
+  });
+
+  // SCROLL TO THE GAME CATALOGUE
+  document.getElementById("exploreButton").addEventListener("click", () => {
+    document.getElementById("games").scrollIntoView({
+      behavior: "smooth"
+    });
+  });
+
+  // PICK A RANDOM VISIBLE GAME
+  function surpriseMe() {
+    let available = cards.filter(card => !card.hidden);
+
+    if (available.length === 0) {
+      input.value = "";
+      filterGames();
+      available = cards;
+    }
+
+    const card = available[
+      Math.floor(Math.random() * available.length)
+    ];
+
+    // Clear the previous random selection and highlight the new one
+    cards.forEach(game => game.classList.remove("surprise-selected"));
+    card.classList.add("surprise-selected");
+
+    card.scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+
+    card.classList.add("open");
+
+    const button = card.querySelector(".expand");
+    button.textContent = "−";
+    button.setAttribute("aria-expanded", "true");
+
+    button.setAttribute(
+      "aria-label",
+      "Hide " + card.querySelector("h3").textContent + " details"
+    );
+  }
+
+  document
+    .getElementById("randomButton")
+    .addEventListener("click", surpriseMe);
+
+  // FOOTER SURPRISE ME LINK
+  document
+    .getElementById("footerRandom")
+    .addEventListener("click", event => {
+      event.preventDefault();
+      surpriseMe();
+    });
+})();
+</script>
+<script>
+  let size = 100;
+  document.getElementById("text-larger").addEventListener("click", () => {
+    size = Math.min(size + 10, 150);
+    document.documentElement.style.fontSize = size + "%";
+  });
+  document.getElementById("text-smaller").addEventListener("click", () => {
+    size = Math.max(size - 10, 80);
+    document.documentElement.style.fontSize = size + "%";
+  });
+</script>
+
+</body>
+</html>

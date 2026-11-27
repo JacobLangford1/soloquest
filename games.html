@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SoloQuest — Action &amp; Story Games</title>
+
+<style>
+:root {
+  --bg: #0b1118;
+  --panel: #121d29;
+  --panel-hover: #172636;
+  --blue: #176481;
+  --blue-hover: #217d9d;
+  --cyan: #63d8ee;
+  --text: #edf6fb;
+  --muted: #9bb0bf;
+  --line: #294254;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 20px;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.5;
+}
+
+button, input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* HEADER */
+
+header {
+  min-height: 72px;
+  padding: 12px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  background: #0e1822;
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text);
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: -.5px;
+}
+
+.mark {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  background: var(--blue);
+  border: 1px solid var(--cyan);
+  border-radius: 4px;
+  font-size: 20px;
+}
+
+.search {
+  display: flex;
+  width: min(520px, 100%);
+  height: 40px;
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  padding: 0 16px;
+  background: #162533;
+  color: white;
+  border: 1px solid var(--line);
+  border-right: none;
+  border-radius: 4px 0 0 4px;
+  outline: none;
+  transition: border-color .2s ease;
+}
+
+.search input:focus {
+  border-color: var(--cyan);
+}
+
+.search input::placeholder {
+  color: #9aafbd;
+}
+
+.search button,
+.action {
+  padding: 0 20px;
+  background: var(--blue);
+  border: 1px solid var(--cyan);
+  color: white;
+  font-weight: bold;
+  border-radius: 4px;
+  transition: background .2s ease;
+}
+
+.search button {
+  border-radius: 0 4px 4px 0;
+}
+
+.search button:hover,
+.action:hover {
+  background: var(--blue-hover);
+}
+
+.action {
+  height: 40px;
+  white-space: nowrap;
+}
+
+/* MAIN LAYOUT */
+
+main {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 40px 32px 64px;
+}
+
+.wireframe-layout {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.featured-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.featured-row {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 20px;
+  align-items: center;
+  background: var(--panel);
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  transition: transform .2s ease, border-color .2s ease;
+}
+
+.featured-row:hover {
+  border-color: var(--cyan);
+  transform: translateY(-2px);
+}
+
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.game-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform .2s ease, border-color .2s ease;
+}
+
+.game-card:hover {
+  border-color: var(--cyan);
+  transform: translateY(-2px);
+}
+
+/* GAME COVER IMAGES */
+
+.art {
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+  aspect-ratio: 2 / 3;
+  display: flex;
+  align-items: flex-end;
+  border: 1px solid #42677d;
+  background: linear-gradient(155deg, var(--glow, #1b2a38), #0b1320 82%);
+  isolation: isolate;
+}
+
+.featured-row .art {
+  aspect-ratio: 3 / 4;
+  height: 100%;
+}
+
+.art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+}
+
+.art::after {
+  content: "";
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(transparent, rgba(7, 16, 24, 0.95));
+  z-index: 1;
+  pointer-events: none;
+}
+
+.art.image-unavailable {
+  background: linear-gradient(155deg, var(--glow, #1b2a38), #0b1320 82%);
+}
+
+.art span {
+  position: relative;
+  z-index: 2;
+  color: white;
+  font-size: 10px;
+  letter-spacing: .12em;
+  font-weight: 900;
+  text-transform: uppercase;
+  text-shadow: 0 2px 8px #000;
+  padding: 10px;
+}
+
+/* GAME DESCRIPTIONS */
+
+.game-desc {
+  background: var(--blue);
+  border: 1px solid #347b96;
+  border-radius: 4px;
+  padding: 20px;
+  color: #e1f4fa;
+  font-size: 13px;
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+}
+
+.game-desc h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  color: white;
+}
+
+.game-desc p {
+  margin: 0;
+}
+
+.card-desc {
+  background: var(--blue);
+  border: 1px solid #347b96;
+  border-radius: 4px;
+  padding: 12px;
+  color: #e1f4fa;
+  font-size: 12px;
+  line-height: 1.5;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.card-desc h4 {
+  margin: 0 0 4px;
+  font-size: 14px;
+  color: white;
+}
+
+.card-desc p {
+  margin: 0;
+}
+
+.empty {
+  display: none;
+  grid-column: 1 / -1;
+  padding: 32px;
+  text-align: center;
+  color: var(--muted);
+  border: 1px dashed var(--line);
+  background: var(--panel);
+  border-radius: 6px;
+}
+
+.empty.show {
+  display: block;
+}
+
+.game[hidden] {
+  display: none !important;
+}
+
+/* FOOTER */
+
+footer {
+  background: #0e1822;
+  border-top: 1px solid var(--line);
+  margin-top: 64px;
+}
+
+.footer-bottom {
+  max-width: 1500px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 32px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.back-to-top {
+  color: var(--cyan);
+  transition: color .2s ease;
+}
+
+.back-to-top:hover {
+  color: white;
+}
+
+/* ACCESSIBILITY */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1100px) {
+  .wireframe-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  header {
+    flex-direction: column;
+    padding: 16px;
+    gap: 16px;
+  }
+
+  .search {
+    width: 100%;
+  }
+
+  .featured-row {
+    grid-template-columns: 1fr;
+  }
+
+  .featured-row .art {
+    aspect-ratio: 16 / 9;
+  }
+
+  .catalog-grid {
+    grid-template-columns: 1fr;
+  }
+
+  main {
+    padding: 24px 16px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header id="top">
+  <a class="brand" href="#top" aria-label="SoloQuest home">
+    <span class="mark">S</span>
+    <span>SOLOQUEST</span>
+  </a>
+
+  <form class="search" id="searchForm">
+    <input
+      id="searchInput"
+      type="search"
+      placeholder="Search games by title, genre, or keyword..."
+      aria-label="Search games"
+    >
+    <button type="submit">Search</button>
+  </form>
+
+  <button class="action" id="randomButton" type="button">
+    Surprise me ↗
+  </button>
+</header>
+<!-- SHARED NAVIGATION -->
+<style>
+.sq-main-nav{display:flex;gap:18px;flex-wrap:wrap;align-items:center;padding:12px 32px;background:#101b26;border-bottom:1px solid #294254;font-size:12px;font-weight:bold;box-sizing:border-box}
+.sq-main-nav a{position:relative;z-index:2;display:inline-block;cursor:pointer;color:#9bb0bf;text-decoration:none;transition:color .15s ease}
+.sq-main-nav a:hover,.sq-main-nav a:focus{color:#63d8ee}
+@media(max-width:600px){.sq-main-nav{gap:12px;padding:12px 14px;font-size:11px}}
+</style>
+<nav class="sq-main-nav" aria-label="Main navigation">
+  <a href="./index.html">DISCOVER</a>
+  <a href="./games.html" aria-current="page">GAMES</a>
+  <a href="./gta6.html">GTA VI</a>
+  <a href="./rate.html">RATE A GAME</a>
+  <a href="./about.html">ABOUT / CONTACT</a>
+</nav>
+
+
+<main>
+  <div class="wireframe-layout">
+
+    <!-- LEFT COLUMN: 3 LARGE FEATURED ROWS -->
+    <div class="featured-stack">
+
+      <!-- Featured 1: God of War -->
+      <article class="featured-row game" data-search="god of war kratos atreus norse mythology story action adventure">
+        <div class="art" style="--glow:#4a2b1b">
+          <img src="https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/1593500/library_600x900.jpg" data-fallbacks="https://steamcdn-a.akamaihd.net/steam/apps/1593500/library_600x900_2x.jpg|https://cdn.cloudflare.steamstatic.com/steam/apps/1593500/library_600x900_2x.jpg|https://cdn.cloudflare.steamstatic.com/steam/apps/1593500/header.jpg" alt="God of War cover" loading="lazy">
+          <span>Norse Journey</span>
+        </div>
+        <div class="game-desc">
+          <h3>God of War</h3>
+          <p>Kratos and Atreus embark on a deeply personal Norse quest through dangerous realms, facing gods and monsters in a tale of fatherhood and survival.</p>
+        </div>
+      </article>
+
+      <!-- Featured 2: Ghost of Tsushima -->
+      <article class="featured-row game" data-search="ghost of tsushima jin sakai samurai open world story japan katana stealth">
+        <div class="art" style="--glow:#6b1b1b">
+          <img src="https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/2215430/library_600x900.jpg" data-fallbacks="https://steamcdn-a.akamaihd.net/steam/apps/2215430/library_600x900_2x.jpg|https://cdn.cloudflare.steamstatic.com/steam/apps/2215430/library_600x900_2x.jpg|https://cdn.cloudflare.steamstatic.com/steam/apps/2215430/header.jpg" alt="Ghost of Tsushima cover" loading="lazy">
+          <span>Way of the Ghost</span>
+        </div>
+        <div class="game-desc">
+          <h3>Ghost of Tsushima</h3>
+          <p>Forge a new path as Jin Sakai to liberate Tsushima Island from invaders, choosing between samurai honor and stealthy warfare.</p>
+        </div>
+      </article>
+
+      <!-- Featured 3: Black Myth: Wukong -->
+      <article class="featured-row game" data-search="black myth wukong monkey king chinese mythology action rpg fantasy boss combat">
+        <div class="art" style="--glow:#6b5a1b">
+          <img src="https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/2358720/library_600x900.jpg" data-fallbacks="https://steamcdn-a.akamaihd.net/steam/apps/2358720/library_600x900_2x.jpg|https://cdn.cloudflare.steamstatic.com/steam/apps/2358720/library_600x900_2x.jpg|https://cdn.cloudflare.steamstatic.com/steam/apps/2358720/header.jpg" alt="Black Myth: Wukong cover" loading="lazy">
+          <span>Destined One</span>
+        </div>
+        <div class="game-desc">
+          <h3>Black Myth: Wukong</h3>
+          <p>Step into Chinese mythology as the Destined One, mastering powerful staff transformations and battling ancient mythological beasts.</p>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- RIGHT COLUMN: 9 GRID CARDS -->
+    <div class="catalog-grid" id="grid">
+
+      <!-- Game 4: Assassin's Creed Shadows -->
+      <article class="game-card game" data-search="assassins creed shadows ac shadows feudal japan shinobi samurai naoe yasuke stealth action">
+        <div class="art" style="--glow:#5a1b1b">
+          <img src="https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/3159330/library_600x900.jpg" data-fallbacks="https://steamcdn-a.akamaihd.net/steam/apps/3159330/library_600x900_2x.jpg|https://cdn.cloudflare.steamstatic.com/steam/apps/3159330/library_600x900_2x.jpg|https://cdn.cloudflare.steamstatic.com/steam/apps/3159330/header.jpg" alt="Assassin's Creed Shadows cover" loading="lazy">
+          <span>Feudal Shadows</span>
+        </div>
+        <div class="card-desc">
+          <h4>Assassin's Creed Shadows</h4>
+          <p>Unfold the intertwined stories of a shinobi assassin and a powerful samurai in Feudal Japan.</p>
+        </div>
+      </article>
+
+      <!-- Game 5: Cyberpunk 2077 -->
+      <article class="game-card game" data-search="cyberpunk 2077 v night city futuristic open world story johnny silverhand sci fi">
+        <div class="art" style="--glow:#8b1b6b">
+          <img src="https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/1091500/library_600x900.jpg" data-fallbacks="https://steamcdn-a.akamaihd.net/steam/apps/1091500/library_600x900_2x.jpg|https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/library_600x900_2x.jpg|https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/header.jpg" alt="Cyberpunk 2077 cover" loading="lazy">
+          <span>Night City</span>
+        </div>
+        <div class="card-desc">
+          <h4>Cyberpunk 2077</h4>
+          <p>Explore a futuristic megalopolis seeking a rare cybernetic implant that holds the key to immortality.</p>
+        </div>
+      </article>
+
+      <!-- Game 6: Marvel's Wolverine -->
+      <article class="game-card game" data-search="wolverine marvel superhero action claws story insomniac x men">
+        <div class="art" style="--glow:#6b3b1b">
+          <img src="https://blog.playstation.com/uploads/2025/09/05a8d23ca19068015341a5fc2a248615a84ebb1b.png" data-fallbacks="https://gmedia.playstation.com/is/image/SIEPDC/marvels-wolverine-hero-desktop-01-en-30sep25?%24100px%24=|https://gmedia.playstation.com/is/image/SIEPDC/marvels-wolverine-hero-character-01-en-01oct25?%24100px--t%24=" alt="Marvel's Wolverine cover artwork" loading="lazy">
+          <span>Unleash the Claws</span>
+        </div>
+        <div class="card-desc">
+          <h4>Marvel's Wolverine</h4>
+          <p>Experience an intense single-player action story following Logan's fierce journey.</p>
+        </div>
+      </article>
+
+      <!-- Game 7: Watch Dogs -->
+      <article class="game-card game" data-search="watchdogs watch dogs aiden pearce hacking open world chicago action stealth">
+        <div class="art" style="--glow:#1b4a6b">
+          <img src="https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/243470/library_600x900.jpg" data-fallbacks="https://cdn.cloudflare.steamstatic.com/steam/apps/243470/library_600x900.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/243470/header.jpg" alt="Watch Dogs cover" loading="lazy">
+          <span>Hack the City</span>
+        </div>
+        <div class="card-desc">
+          <h4>Watch Dogs</h4>
+          <p>Turn Chicago into your ultimate weapon as hacker Aiden Pearce seeking justice.</p>
+        </div>
+      </article>
+
+      <!-- Game 8: Far Cry 4 -->
+      <article class="game-card game" data-search="far cry 4 ajay ghale pagan min kyrat open world shooter action story">
+        <div class="art" style="--glow:#5a2b1b">
+          <img src="https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/298110/library_600x900.jpg" data-fallbacks="https://steamcdn-a.akamaihd.net/steam/apps/298110/library_600x900_2x.jpg|https://cdn.cloudflare.steamstatic.com/steam/apps/298110/library_600x900_2x.jpg|https://cdn.cloudflare.steamstatic.com/steam/apps/298110/header.jpg" alt="Far Cry 4 cover" loading="lazy">
+          <span>Wild Kyrat</span>
+        </div>
+        <div class="card-desc">
+          <h4>Far Cry 4</h4>
+          <p>Travel to the breathtaking Himalayas and battle a ruthless dictator in a wild open world.</p>
+        </div>
+      </article>
+
+      <!-- Game 9: Just Cause 3 -->
+      <article class="game-card game" data-search="just cause 3 rico rodriguez medici destruction grappling hook wingsuit action">
+        <div class="art" style="--glow:#1b5a5a">
+          <img src="https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/225540/library_600x900.jpg" data-fallbacks="https://steamcdn-a.akamaihd.net/steam/apps/225540/library_600x900_2x.jpg|https://cdn.cloudflare.steamstatic.com/steam/apps/225540/library_600x900_2x.jpg|https://cdn.cloudflare.steamstatic.com/steam/apps/225540/header.jpg" alt="Just Cause 3 cover" loading="lazy">
+          <span>Chaos Unleashed</span>
+        </div>
+        <div class="card-desc">
+          <h4>Just Cause 3</h4>
+          <p>Liberate a Mediterranean island paradise using wingsuits, grappling hooks, and massive explosions.</p>
+        </div>
+      </article>
+
+      <!-- Game 10: Star Wars Battlefront II Story Mode -->
+      <article class="game-card game" data-search="star wars battlefront 2 story mode iden versio inferno squad empire campaign action">
+        <div class="art" style="--glow:#2b3b5a">
+          <img src="https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/1237950/library_600x900.jpg" data-fallbacks="https://steamcdn-a.akamaihd.net/steam/apps/1237950/library_600x900_2x.jpg|https://cdn.cloudflare.steamstatic.com/steam/apps/1237950/library_600x900_2x.jpg|https://cdn.cloudflare.steamstatic.com/steam/apps/1237950/header.jpg" alt="Star Wars Battlefront II cover" loading="lazy">
+          <span>Inferno Squad</span>
+        </div>
+        <div class="card-desc">
+          <h4>Star Wars Battlefront II (Campaign)</h4>
+          <p>Follow Imperial commander Iden Versio across an untold cinematic Star Wars story campaign.</p>
+        </div>
+      </article>
+
+      <!-- Game 11: Grand Theft Auto V Story Mode -->
+      <article class="game-card game" data-search="grand theft auto 5 gta 5 story mode michael franklin trevor los santos heist crime open world">
+        <div class="art" style="--glow:#3b5a2b">
+          <img src="https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/271590/library_600x900.jpg" data-fallbacks="https://steamcdn-a.akamaihd.net/steam/apps/271590/library_600x900_2x.jpg|https://cdn.cloudflare.steamstatic.com/steam/apps/271590/library_600x900_2x.jpg|https://cdn.cloudflare.steamstatic.com/steam/apps/271590/header.jpg" alt="GTA V cover" loading="lazy">
+          <span>Los Santos Heists</span>
+        </div>
+        <div class="card-desc">
+          <h4>GTA V (Story Mode)</h4>
+          <p>Pull off dangerous heists across Los Santos with three unforgettable lead characters.</p>
+        </div>
+      </article>
+
+      <!-- Game 12: Rayman Origins -->
+      <article class="game-card game" data-search="rayman origins platformer colorful co-op adventure casual funny classic side scroller">
+        <div class="art" style="--glow:#6b4a1b">
+          <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/207490/8510a9c91e14d414a2100a1066aaceec615e361d/library_capsule.jpg" data-fallbacks="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/207490/8510a9c91e14d414a2100a1066aaceec615e361d/library_capsule.jpg|https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/207490/8510a9c91e14d414a2100a1066aaceec615e361d/library_capsule_2x.jpg|https://cdn.cloudflare.steamstatic.com/steam/apps/207490/library_600x900.jpg|https://cdn.cloudflare.steamstatic.com/steam/apps/207490/header.jpg" alt="Rayman Origins cover" loading="lazy">
+          <span>Magical Glade</span>
+        </div>
+        <div class="card-desc">
+          <h4>Rayman Origins</h4>
+          <p>Jump, punch, and glide through vibrant hand-drawn worlds in a legendary platforming adventure.</p>
+        </div>
+      </article>
+
+      <div class="empty" id="empty">
+        No games found matching your search term. Try another query!
+      </div>
+
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="footer-bottom">
+    <span>© 2026 SoloQuest. All rights reserved.</span>
+    <a class="back-to-top" href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const form = document.getElementById("searchForm");
+  const input = document.getElementById("searchInput");
+  const cards = Array.from(document.querySelectorAll(".game"));
+  const empty = document.getElementById("empty");
+  const randomBtn = document.getElementById("randomButton");
+
+  function filterGames() {
+    const query = input.value.trim().toLowerCase();
+    let visibleCount = 0;
+
+    cards.forEach(card => {
+      const searchableText = (
+        card.dataset.search + " " + card.innerText
+      ).toLowerCase();
+
+      const matches = searchableText.includes(query);
+      card.hidden = !matches;
+
+      if (matches) {
+        visibleCount++;
+      }
+    });
+
+    empty.classList.toggle("show", visibleCount === 0);
+  }
+
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    filterGames();
+  });
+
+  input.addEventListener("input", filterGames);
+
+  // Try backup image addresses if the first poster URL fails.
+  document.querySelectorAll(".art img").forEach(img => {
+    const fallbacks = (img.dataset.fallbacks || "")
+      .split("|")
+      .filter(Boolean);
+    let fallbackIndex = 0;
+
+    img.addEventListener("error", () => {
+      if (fallbackIndex < fallbacks.length) {
+        img.src = fallbacks[fallbackIndex];
+        fallbackIndex++;
+      } else {
+        img.style.display = "none";
+        img.closest(".art").classList.add("image-unavailable");
+      }
+    });
+  });
+
+  randomBtn.addEventListener("click", () => {
+    const visibleCards = cards.filter(c => !c.hidden);
+    if (visibleCards.length === 0) return;
+    const randomCard = visibleCards[Math.floor(Math.random() * visibleCards.length)];
+    randomCard.scrollIntoView({ behavior: "smooth", block: "center" });
+    randomCard.style.borderColor = "var(--cyan)";
+    setTimeout(() => {
+      randomCard.style.borderColor = "";
+    }, 1500);
+  });
+})();
+</script>
+
+</body>
+</html>

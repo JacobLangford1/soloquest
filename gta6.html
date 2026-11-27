@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SoloQuest | Grand Theft Auto VI</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080f17;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+}
+
+/* NAVIGATION */
+
+header {
+    background: #101d29;
+    border-bottom: 1px solid #263c4d;
+    padding: 13px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+    color: #ffffff;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #21a8d4;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+nav a {
+    color: #aebdca;
+    text-decoration: none;
+    font-size: 12px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #29b8e9;
+}
+
+.search {
+    display: flex;
+    gap: 5px;
+}
+
+.search input {
+    background: #172b3a;
+    border: 1px solid #31536b;
+    padding: 8px;
+    color: white;
+    outline: none;
+}
+
+.search button {
+    background: #087ba6;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    cursor: pointer;
+}
+
+/* MAIN PAGE */
+
+.container {
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.breadcrumb {
+    font-size: 11px;
+    color: #72899a;
+    margin-bottom: 20px;
+}
+
+.breadcrumb span {
+    color: #20a8d8;
+}
+
+/* GAME TITLE */
+
+.game-heading {
+    margin-bottom: 20px;
+}
+
+.game-heading h1 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.game-heading p {
+    color: #91a5b5;
+    font-size: 13px;
+}
+
+/* HERO IMAGE */
+
+.hero {
+    width: 100%;
+    height: 430px;
+    background: #12283a;
+    border: 1px solid #29485e;
+    overflow: hidden;
+    position: relative;
+}
+
+.hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.hero-label {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 35px 25px 20px;
+    background: linear-gradient(transparent, rgba(0,0,0,0.85));
+}
+
+.hero-label h2 {
+    font-size: 25px;
+    letter-spacing: 2px;
+}
+
+/* GAME INFORMATION */
+
+.game-information {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.description {
+    background: #145c7a;
+    padding: 28px;
+    border: 1px solid #287b9d;
+}
+
+.description h2 {
+    font-size: 19px;
+    margin-bottom: 15px;
+}
+
+.description p {
+    color: #d4e5ed;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.details {
+    background: #101d29;
+    border: 1px solid #294052;
+    padding: 25px;
+}
+
+.details h2 {
+    font-size: 17px;
+    margin-bottom: 18px;
+}
+
+.detail-item {
+    padding: 12px 0;
+    border-bottom: 1px solid #263b4b;
+    font-size: 12px;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.detail-item span:first-child {
+    color: #8197a8;
+}
+
+.detail-item span:last-child {
+    color: #ffffff;
+    text-align: right;
+}
+
+/* EXTRA INFORMATION */
+
+.extra-section {
+    margin-top: 35px;
+}
+
+.extra-section h2 {
+    font-size: 19px;
+    margin-bottom: 15px;
+}
+
+.extra-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.extra-card {
+    background: #101d29;
+    border: 1px solid #294052;
+    padding: 20px;
+    min-height: 110px;
+}
+
+.extra-card h3 {
+    font-size: 13px;
+    color: #28b5e5;
+    margin-bottom: 10px;
+}
+
+.extra-card p {
+    font-size: 12px;
+    line-height: 1.6;
+    color: #a9bac7;
+}
+
+/* FOOTER */
+
+footer {
+    background: #0e1b27;
+    border-top: 1px solid #294052;
+    margin-top: 50px;
+    padding: 35px 5%;
+}
+
+.footer-content {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 35px;
+}
+
+footer h3 {
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+footer p,
+footer a {
+    font-size: 11px;
+    color: #8fa3b3;
+    line-height: 1.9;
+    text-decoration: none;
+}
+
+footer a:hover {
+    color: #29b8e9;
+}
+
+.copyright {
+    text-align: center;
+    border-top: 1px solid #263b4b;
+    margin-top: 30px;
+    padding-top: 20px;
+    color: #657c8e;
+    font-size: 10px;
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+
+    header {
+        justify-content: center;
+    }
+
+    nav {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .hero {
+        height: 260px;
+    }
+
+    .game-information {
+        grid-template-columns: 1fr;
+    }
+
+    .extra-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+    }
+
+    .game-heading h1 {
+        font-size: 24px;
+    }
+}
+</style>
+
+<style>
+.sq-main-nav{display:flex;gap:18px;flex-wrap:wrap;align-items:center;padding:12px 32px;background:#101b26;border-bottom:1px solid #294254;font-size:12px;font-weight:bold;box-sizing:border-box}
+.sq-main-nav a{position:relative;z-index:2;display:inline-block;cursor:pointer;color:#9bb0bf;text-decoration:none;transition:color .15s ease}
+.sq-main-nav a:hover,.sq-main-nav a:focus{color:#63d8ee}
+@media(max-width:600px){.sq-main-nav{gap:12px;padding:12px 14px;font-size:11px}}
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header>
+
+    <div class="logo">
+        SOLO<span>QUEST</span>
+    </div>
+
+    <nav class="sq-main-nav" aria-label="Main navigation">
+      <a href="./index.html">DISCOVER</a>
+      <a href="./games.html">GAMES</a>
+      <a href="./gta6.html" aria-current="page">GTA VI</a>
+      <a href="./rate.html">RATE A GAME</a>
+      <a href="./about.html">ABOUT / CONTACT</a>
+    </nav>
+
+    <div class="search">
+        <input type="text" id="searchInput"
+        placeholder="Search games...">
+
+        <button onclick="searchGame()">Search</button>
+    </div>
+
+</header>
+
+<!-- MAIN CONTENT -->
+
+<main class="container">
+
+    <div class="breadcrumb">
+        HOME / GAMES / <span>GRAND THEFT AUTO VI</span>
+    </div>
+
+    <!-- GAME TITLE -->
+
+    <div class="game-heading">
+
+        <h1>Grand Theft Auto VI</h1>
+
+        <p>
+            Discover everything about Rockstar Games'
+            upcoming open-world adventure.
+        </p>
+
+    </div>
+
+    <!-- OFFICIAL GTA VI POSTER -->
+
+    <div class="hero">
+
+        <img
+        src="https://www.rockstargames.com/VI/_next/static/media/Official_Cover_Art_landscape.12.uu2irr.2_a.jpg?akim=1&imdensity=1&imwidth=3840"
+        alt="Grand Theft Auto VI official artwork"
+        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+
+        <div style="
+        display:none;
+        position:absolute;
+        inset:0;
+        align-items:center;
+        justify-content:center;
+        flex-direction:column;
+        background:linear-gradient(120deg,#102c42,#17617a,#b85b76);
+        text-align:center;">
+
+            <div style="font-size:45px;font-weight:bold;">
+                GRAND THEFT AUTO
+            </div>
+
+            <div style="font-size:110px;font-weight:bold;color:#f5a6bb;">
+                VI
+            </div>
+
+            <div style="font-size:13px;letter-spacing:5px;">
+                WELCOME TO VICE CITY
+            </div>
+
+        </div>
+
+        <div class="hero-label">
+            <h2>WELCOME TO VICE CITY</h2>
+        </div>
+
+    </div>
+
+    <!-- DESCRIPTION AND DETAILS -->
+
+    <div class="game-information">
+
+        <section class="description">
+
+            <h2>About The Game</h2>
+
+            <p>
+                Grand Theft Auto VI takes players to the
+                fictional state of Leonida, featuring the
+                famous Vice City and its surrounding areas.
+
+                <br><br>
+
+                Follow the story of Jason Duval and Lucia
+                Caminos as they navigate a world of
+                opportunities, challenges and adventure.
+
+                <br><br>
+
+                Explore a huge open world filled with
+                exciting locations, vehicles, characters
+                and activities.
+
+                <br><br>
+
+                Developed by Rockstar Games, GTA VI is
+                one of the most anticipated games in the
+                Grand Theft Auto series.
+            </p>
+
+        </section>
+
+        <section class="details">
+
+            <h2>Game Information</h2>
+
+            <div class="detail-item">
+                <span>Developer</span>
+                <span>Rockstar Games</span>
+            </div>
+
+            <div class="detail-item">
+                <span>Publisher</span>
+                <span>Rockstar Games</span>
+            </div>
+
+            <div class="detail-item">
+                <span>Release Date</span>
+                <span>19 November 2026</span>
+            </div>
+
+            <div class="detail-item">
+                <span>Platforms</span>
+                <span>PS5 / Xbox Series X|S</span>
+            </div>
+
+            <div class="detail-item">
+                <span>Genre</span>
+                <span>Action / Adventure</span>
+            </div>
+
+            <div class="detail-item">
+                <span>Game Mode</span>
+                <span>Single Player</span>
+            </div>
+
+        </section>
+
+    </div>
+
+    <!-- EXTRA INFORMATION -->
+
+    <section class="extra-section">
+
+        <h2>Explore GTA VI</h2>
+
+        <div class="extra-grid">
+
+            <div class="extra-card">
+                <h3>VICE CITY</h3>
+                <p>
+                    Explore the bright streets,
+                    beaches and city life of Vice City.
+                </p>
+            </div>
+
+            <div class="extra-card">
+                <h3>JASON & LUCIA</h3>
+                <p>
+                    Discover the two main characters
+                    at the centre of the story.
+                </p>
+            </div>
+
+            <div class="extra-card">
+                <h3>THE WORLD OF LEONIDA</h3>
+                <p>
+                    Discover the different environments
+                    and locations across Leonida.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="footer-content">
+
+        <div>
+
+            <h3>
+                SOLO<span style="color:#21a8d4;">QUEST</span>
+            </h3>
+
+            <p>
+                Your destination for video game
+                information, reviews and news.
+                Discover your next favourite game.
+            </p>
+
+        </div>
+
+        <div>
+
+            <h3>Navigation</h3>
+
+            <p>
+                <a href="./index.html">Home</a><br>
+                <a href="./games.html">Games</a><br>
+                <a href="./gta6.html">News</a><br>
+                <a href="./rate.html">Reviews</a>
+            </p>
+
+        </div>
+
+        <div>
+
+            <h3>Useful Links</h3>
+
+            <p>
+                <a href="https://www.rockstargames.com/VI">
+                Official GTA VI Website</a><br>
+
+                <a href="https://www.rockstargames.com/VI/media/artwork-wallpapers">
+                Official Artwork</a>
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="copyright">
+        © 2026 SOLOQUEST. ALL RIGHTS RESERVED.
+    </div>
+
+</footer>
+
+<script>
+
+function searchGame() {
+
+    const search = document
+        .getElementById("searchInput")
+        .value
+        .toLowerCase();
+
+    if (
+        search.includes("gta") ||
+        search.includes("grand theft auto") ||
+        search.includes("vice city")
+    ) {
+
+        document.querySelector(".game-heading")
+            .scrollIntoView({ behavior: "smooth" });
+
+    } else if (search.trim() !== "") {
+
+        alert("No games found for: " + search);
+
+    }
+
+}
+
+document.getElementById("searchInput")
+.addEventListener("keypress", function(event) {
+
+    if (event.key === "Enter") {
+        searchGame();
+    }
+
+});
+
+</script>
+
+</body>
+</html>

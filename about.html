@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SoloQuest | About & Contact</title>
+<style>
+:root{
+  --navy:#061b2a;--navy2:#0a2a3d;--panel:#103b53;--blue:#176484;
+  --blue2:#207b9f;--line:#286078;--white:#f2f8fb;--muted:#b9ced8;
+  --gold:#ffad42;--danger:#ff9b9b
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--navy);color:var(--white);font-family:Arial,Helvetica,sans-serif}
+.site-header{background:#082338;border-bottom:2px solid var(--line)}
+.topbar{min-height:76px;padding:10px 5%;display:grid;grid-template-columns:180px minmax(180px,1fr) auto;gap:24px;align-items:center}
+.brand{display:flex;align-items:center;gap:10px;color:var(--white);text-decoration:none;font-size:22px;font-weight:800;letter-spacing:2px}
+.brand-mark{width:48px;height:48px;background:var(--blue);color:#fff;display:grid;place-items:center;border:2px solid #8ab5c7;font-size:20px}
+.search{display:flex;max-width:560px;width:100%;justify-self:center}
+.search input{height:42px;flex:1;min-width:0;padding:0 14px;border:2px solid var(--line);background:#0d3045;color:var(--white);font-size:15px}
+.search input::placeholder{color:#b9ced8}
+.search button,.primary-btn{height:42px;border:2px solid #8ab5c7;background:var(--blue);color:#fff;padding:0 24px;font-size:16px;cursor:pointer;transition:.2s}
+.search button:hover,.primary-btn:hover{background:var(--blue2)}
+.header-action{color:#a9d9eb;font-weight:700;text-decoration:none}
+.nav{min-height:42px;background:#0d405a;display:flex;align-items:center;gap:8px;padding:0 5%;flex-wrap:wrap}
+.nav a{color:#fff;text-decoration:none;padding:12px 15px;font-size:14px}
+.nav a:hover,.nav a.active{background:#176484}
+main{max-width:1180px;margin:0 auto;padding:48px 28px 80px}
+
+/* Wireframe section layout */
+.content-section{
+  background:var(--navy2);
+  border:1px solid var(--line);
+  box-shadow:0 10px 28px rgba(0,0,0,.22);
+  padding:48px 34px;
+  border-radius:5px;
+  max-width:850px;
+  margin:0 auto;
+  text-align:center;
+  background-color: var(--blue);
+  border: 2px solid #8ab5c7;
+}
+
+.content-section h1{
+  font-size:clamp(32px,5vw,48px);
+  margin:0 0 20px;
+  color:#fff;
+}
+
+.content-section p{
+  color:#e0eef3;
+  font-size:18px;
+  line-height:1.6;
+  margin:0;
+}
+
+footer{background:#041522;color:#dceaf0;padding:34px 5%;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:80px}
+footer strong{color:#fff;letter-spacing:2px}
+footer a{color:#dceaf0;text-decoration:none;margin-left:18px;font-size:13px}
+
+@media(max-width:650px){
+ .topbar{grid-template-columns:1fr auto;gap:12px}
+ .brand{font-size:18px}
+ .brand-mark{width:40px;height:40px}
+ .search{grid-column:1/-1;grid-row:2;max-width:none}
+ .header-action{font-size:13px}
+ .nav{padding:0 8px;gap:0}
+ .nav a{padding:11px 9px;font-size:12px}
+ main{padding:32px 14px 55px}
+ footer{display:block;text-align:center}
+ footer div+div{margin-top:16px}
+ footer a{margin:0 8px}
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="topbar">
+    <a class="brand" href="./index.html"><span class="brand-mark">SQ</span><span>SOLOQUEST</span></a>
+    <form class="search" id="searchForm">
+      <input id="searchInput" type="search" placeholder="Search games..." aria-label="Search games">
+      <button type="submit">Search</button>
+    </form>
+    <a class="header-action" href="./index.html">Back to games</a>
+  </div>
+  <!-- SHARED NAVIGATION -->
+<style>
+.sq-main-nav{display:flex;gap:18px;flex-wrap:wrap;align-items:center;padding:12px 32px;background:#101b26;border-bottom:1px solid #294254;font-size:12px;font-weight:bold;box-sizing:border-box}
+.sq-main-nav a{position:relative;z-index:2;display:inline-block;cursor:pointer;color:#9bb0bf;text-decoration:none;transition:color .15s ease}
+.sq-main-nav a:hover,.sq-main-nav a:focus{color:#63d8ee}
+@media(max-width:600px){.sq-main-nav{gap:12px;padding:12px 14px;font-size:11px}}
+</style>
+<nav class="sq-main-nav" aria-label="Main navigation">
+  <a href="./index.html">DISCOVER</a>
+  <a href="./games.html">GAMES</a>
+  <a href="./gta6.html">GTA VI</a>
+  <a href="./rate.html">RATE A GAME</a>
+  <a href="./about.html" aria-current="page">ABOUT / CONTACT</a>
+</nav>
+</header>
+
+<main>
+  <section class="content-section">
+    <h1>About us / Contact us</h1>
+    <p>Welcome to SoloQuest! We are happy to inform anyone about single-player gaming experiences. Have feedback, questions, or want to get in touch with our team? Reach out to us anytime at <strong>support@soloquest.local</strong>.</p>
+  </section>
+</main>
+
+<footer>
+  <div>
+    <strong>SOLOQUEST</strong>
+    <p>One player. Infinite worlds.</p>
+  </div>
+  <div>
+    <a href="./index.html">Home</a>
+    <a href="./rate.html">Rate a game</a>
+    <a href="./about.html">About us / Contact us</a>
+  </div>
+</footer>
+</body>
+</html>
