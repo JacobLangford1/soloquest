@@ -379,8 +379,8 @@ const games = {
 // Add your Supabase project details here after creating the project.
 // Use the Project URL and the publishable/anon public key only.
 // NEVER put a service_role or secret key in website code.
-const SUPABASE_URL = 'PASTE_YOUR_SUPABASE_PROJECT_URL_HERE';
-const SUPABASE_ANON_KEY = 'PASTE_YOUR_SUPABASE_ANON_KEY_HERE';
+const SUPABASE_URL = 'https://jnvchbbtkrpyzjgotpcp.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_yi55K2no3t7tkzbsBAb1kQ_FceBlkr3';
 
 const select=document.getElementById('gameSelect');
 const cover=document.getElementById('coverImage');
@@ -453,9 +453,9 @@ async function loadCommunityRatings(){
  ratingCount.textContent='Loading shared ratings…';
  communityReviews.textContent='Loading community reviews…';
  const {data,error}=await supabaseClient
-  .from('soloquest_ratings')
-  .select('rating, review, created_at')
-  .eq('game_id',select.value)
+  .from('ratings')
+  .select('game_name, rating, review, created_at')
+  .eq('game_name',games[select.value].name)
   .order('created_at',{ascending:false})
   .limit(1000);
  if(requestId!==ratingsRequest)return;
@@ -529,8 +529,8 @@ document.getElementById('submitRating').addEventListener('click',async()=>{
  submitButton.textContent='Submitting…';
  status.classList.remove('error');
  status.textContent='Sending your rating to the community…';
- const {error}=await supabaseClient.from('soloquest_ratings').insert({
-  game_id:select.value,
+ const {error}=await supabaseClient.from('ratings').insert({
+  game_name:games[select.value].name,
   rating:chosenRating,
   review:reason.value.trim()
  });
